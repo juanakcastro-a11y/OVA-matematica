@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVA - Vértice y eje de simetría</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef3ff;
+    color: #172554;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #123c85, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 18px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 5px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 16px;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    color: #1749a0;
+    font-size: 22px;
+}
+
+h3 {
+    color: #1d4ed8;
+}
+
+.formula {
+    background: #e0ecff;
+    border-left: 5px solid #2563eb;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.example {
+    background: #f0fdf4;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #16a34a;
+}
+
+.graph {
+    width: 100%;
+    max-width: 550px;
+    display: block;
+    margin: 15px auto;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px 0;
+    width: 100%;
+}
+
+button:hover {
+    background: #1749a0;
+}
+
+.option {
+    background: #eff6ff;
+    color: #172554;
+    border: 2px solid #bfdbfe;
+    text-align: left;
+}
+
+.option:hover {
+    background: #dbeafe;
+}
+
+.option:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 12px;
+    background: #f1f5f9;
+}
+
+.correct {
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.incorrect {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    background: #dbeafe;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+footer {
+    background: #123c85;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .section {
+        padding: 17px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📐 APRENDAMOS MATEMÁTICA</h1>
+    <h2 style="color:white">El vértice y el eje de simetría</h2>
+    <p>Objeto Virtual de Aprendizaje (OVA)</p>
+    <p>Primero de Bachillerato General Unificado</p>
+</header>
+
+<main class="container">
+
+<section class="section">
+    <h2>🎯 1. Objetivo de aprendizaje</h2>
+
+    <p>
+    Identificar el vértice y el eje de simetría de una función
+    cuadrática, aplicando la fórmula correspondiente y
+    representando gráficamente una parábola.
+    </p>
+</section>
+
+<section class="section">
+    <h2>📚 2. ¿Qué es una función cuadrática?</h2>
+
+    <p>
+    Es una función matemática que tiene la forma:
+    </p>
+
+    <div class="formula">
+        f(x) = ax² + bx + c
+    </div>
+
+    <p>Donde:</p>
+
+    <ul>
+        <li><b>a:</b> determina la abertura y orientación de la parábola.</li>
+        <li><b>b:</b> es el coeficiente de x.</li>
+        <li><b>c:</b> es el término independiente.</li>
+    </ul>
+
+    <h3>📍 ¿Qué es el vértice?</h3>
+
+    <p>
+    Es el punto más alto o más bajo de una parábola.
+    Si la parábola abre hacia arriba, el vértice es su punto mínimo.
+    Si abre hacia abajo, es su punto máximo.
+    </p>
+
+    <h3>📏 ¿Qué es el eje de simetría?</h3>
+
+    <p>
+    Es una línea vertical que divide la parábola en dos partes
+    iguales, como si fueran el reflejo una de la otra.
+    </p>
+
+    <div class="formula">
+        x = -b / (2a)
+    </div>
+
+    <p>
+    Esta fórmula permite encontrar la coordenada x del vértice
+    y también la ecuación del eje de simetría.
+    </p>
+
+    <p>
+    Después de encontrar x, reemplazamos su valor en la función
+    para obtener la coordenada y del vértice.
+    </p>
+</section>
+
+<section class="section">
+    <h2>✏️ 3. Ejemplo resuelto paso a paso</h2>
+
+    <div class="example">
+
+        <h3>Ejercicio:</h3>
+
+        <div class="formula">
+            f(x) = x² - 6x + 5
+        </div>
+
+        <b>Paso 1. Identificar los valores.</b>
+
+        <p>
+        Comparamos con la fórmula general:
+        </p>
+
+        <ul>
+            <li>a = 1</li>
+            <li>b = -6</li>
+            <li>c = 5</li>
+        </ul>
+
+        <b>Paso 2. Calcular la coordenada x.</b>
+
+        <div class="formula">
+            x = -b / 2a
+        </div>
+
+        <p>
+        Sustituimos los valores:
+        </p>
+
+        <div class="formula">
+            x = -(-6) / (2 × 1)
+            <br>
+            x = 6 / 2
+            <br>
+            x = 3
+        </div>
+
+        <b>Paso 3. Calcular la coordenada y.</b>
+
+        <p>Reemplazamos x = 3 en la función:</p>
+
+        <div class="formula">
+            f(3) = 3² - 6(3) + 5
+            <br>
+            f(3) = 9 - 18 + 5
+            <br>
+            f(3) = -4
+        </div>
+
+        <b>Paso 4. Escribir los resultados.</b>
+
+        <p>
+        <b>Vértice:</b> V = (3, -4)
+        </p>
+
+        <p>
+        <b>Eje de simetría:</b> x = 3
+        </p>
+
+        <p>
+        ¡Excelente! Hemos encontrado el vértice y el eje
+        de simetría de la parábola.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <h2>📈 4. Gráfica de la función</h2>
+
+    <p>
+    Observa la gráfica de f(x) = x² - 6x + 5.
+    El punto rojo representa el vértice y la línea
+    punteada representa el eje de simetría.
+    </p>
+
+    <svg class="graph" viewBox="0 0 500 580"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <pattern id="grid" width="50" height="40"
+                     patternUnits="userSpaceOnUse"
+                     x="50" y="30">
+                <path d="M 50 0 L 0 0 0 40"
+                      fill="none" stroke="#dbeafe"
+                      stroke-width="1"/>
+            </pattern>
+        </defs>
+
+        <rect x="50" y="30" width="400" height="520"
+              fill="url(#grid)"/>
+
+        <!-- Ejes -->
+        <line x1="50" y1="350" x2="455" y2="350"
+              stroke="#334155" stroke-width="2"/>
+        <line x1="100" y1="30" x2="100" y2="550"
+              stroke="#334155" stroke-width="2"/>
+
+        <!-- Eje de simetría -->
+        <line x1="250" y1="30" x2="250" y2="550"
+              stroke="#2563eb" stroke-width="2.5"
+              stroke-dasharray="8 6"/>
+
+        <!-- Parábola -->
+        <path d="M 76.8 30
+                 Q 163.4 510 250 510
+                 Q 336.6 510 423.2 30"
+              fill="none" stroke="#16a34a"
+              stroke-width="4"/>
+
+        <!-- Vértice -->
+        <circle cx="250" cy="510" r="7"
+                fill="#dc2626"/>
+
+        <text x="260" y="500" font-size="15"
+              fill="#dc2626" font-weight="bold">
+            V (3,-4)
+        </text>
+
+        <text x="258" y="45" font-size="13"
+              fill="#2563eb">
+            x = 3
+        </text>
+
+        <!-- Etiquetas -->
+        <text x="455" y="340" font-size="15">X</text>
+        <text x="108" y="25" font-size="15">Y</text>
+
+        <text x="90" y="370" font-size="12">0</text>
+        <text x="145" y="370" font-size="12">1</text>
+        <text x="195" y="370" font-size="12">2</text>
+        <text x="245" y="370" font-size="12">3</text>
+        <text x="295" y="370" font-size="12">4</text>
+        <text x="345" y="370" font-size="12">5</text>
+        <text x="395" y="370" font-size="12">6</text>
+
+        <text x="108" y="510" font-size="12">-4</text>
+        <text x="108" y="470" font-size="12">-3</text>
+        <text x="108" y="430" font-size="12">-2</text>
+        <text x="108" y="390" font-size="12">-1</text>
+        <text x="108" y="310" font-size="12">1</text>
+        <text x="108" y="270" font-size="12">2</text>
+        <text x="108" y="230" font-size="12">3</text>
+        <text x="108" y="190" font-size="12">4</text>
+
+    </svg>
+
+    <p style="text-align:center">
+        🟢 Parábola
+        <br>
+        🔴 Vértice
+        <br>
+        🔵 Eje de simetría
+    </p>
+
+    <div class="formula">
+        V = (3, -4) &nbsp; | &nbsp; x = 3
+    </div>
+</section>
+
+<section class="section">
+    <h2>🧠 5. Evaluemos lo aprendido</h2>
+
+    <p>
+    Responde las siguientes tres preguntas.
+    Selecciona una respuesta en cada ejercicio
+    para recibir una explicación de tu resultado.
+    </p>
+
+    <div id="quiz"></div>
+
+    <div id="result">
+        <h2>🏆 ¡Evaluación terminada!</h2>
+        <h1 id="score"></h1>
+        <p id="message"></p>
+        <button onclick="restartQuiz()">
+            🔄 Volver a intentar
+        </button>
+    </div>
+
+</section>
+
+<section class="section">
+    <h2>💡 6. Recuerda</h2>
+
+    <ul>
+        <li>El vértice es el punto máximo o mínimo de la parábola.</li>
+        <li>El eje de simetría divide la parábola en dos partes iguales.</li>
+        <li>La fórmula para encontrar x es -b/(2a).</li>
+        <li>Para hallar y, sustituimos el valor de x en la función.</li>
+    </ul>
+
+    <div class="formula">
+        ¡La matemática se aprende practicando!
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>📘 OVA de Matemática | Primero de BGU</p>
+    <p>Aprendemos, practicamos y descubrimos.</p>
+</footer>
+
+<script>
+
+const questions = [
+{
+    question: "1. ¿Cuál es la fórmula para calcular la coordenada x del vértice?",
+    options: [
+        "x = -b / (2a)",
+        "x = b / (2a)",
+        "x = -a / (2b)"
+    ],
+    correct: 0,
+    explanation:
+        "¡Correcto! La fórmula es x = -b/(2a). " +
+        "Esta permite encontrar la coordenada x del vértice y el eje de simetría."
+},
+
+{
+    question: "2. En la función f(x) = x² - 6x + 5, ¿cuánto vale x del vértice?",
+    options: [
+        "x = 2",
+        "x = 3",
+        "x = 6"
+    ],
+    correct: 1,
+    explanation:
+        "¡Correcto! Identificamos a = 1 y b = -6. " +
+        "Aplicamos x = -(-6)/(2 × 1) = 6/2 = 3. " +
+        "Por tanto, x = 3."
+},
+
+{
+    question: "3. ¿Cuál es el vértice de f(x) = x² - 6x + 5?",
+    options: [
+        "V = (3, -4)",
+        "V = (3, 4)",
+        "V = (2, -4)"
+    ],
+    correct: 0,
+    explanation:
+        "¡Correcto! Primero calculamos x = 3. " +
+        "Luego sustituimos: f(3) = 3² - 6(3) + 5 = " +
+        "9 - 18 + 5 = -4. " +
+        "Por eso el vértice es V = (3, -4)."
+}
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion() {
+
+    if (current >= questions.length) {
+        showResult();
+        return;
+    }
+
+    answered = false;
+
+    const q = questions[current];
+
+    let html = `
+        <h3>${q.question}</h3>
+        <p>Pregunta ${current + 1} de ${questions.length}</p>
+    `;
+
+    q.options.forEach((option, index) => {
+        html += `
+            <button class="option"
+            onclick="checkAnswer(${index})">
+                ${String.fromCharCode(65 + index)}.
+                ${option}
+            </button>
+        `;
+    });
+
+    html += `<div id="feedback" class="feedback"></div>`;
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+    const feedback = document.getElementById("feedback");
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === q.correct) {
+            button.style.background = "#bbf7d0";
+            button.style.borderColor = "#16a34a";
+        }
+
+        if (index === selected && selected !== q.correct) {
+            button.style.background = "#fecaca";
+            button.style.borderColor = "#dc2626";
+        }
+    });
+
+    if (selected === q.correct) {
+        points++;
+        feedback.className = "feedback correct";
+        feedback.innerHTML =
+            "<strong>✅ ¡Muy bien! Respuesta correcta.</strong><br>" +
+            q.explanation;
+    } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML =
+            "<strong>❌ Respuesta incorrecta.</strong><br>" +
+            "La respuesta correcta es: " +
+            q.options[q.correct] + ".<br>" +
+            q.explanation;
+    }
+
+    feedback.style.display = "block";
+
+    const next = document.createElement("button");
+    next.textContent = current === 2 ?
+        "Ver mi calificación" : "Siguiente pregunta";
+
+    next.onclick = function() {
+        current++;
+        showQuestion();
+    };
+
+    feedback.appendChild(next);
+}
+
+function showResult() {
+
+    document.getElementById("quiz").style.display = "none";
+
+    const finalScore = Math.round((points / questions.length) * 10 * 100) / 100;
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        finalScore + " / 10";
+
+    let message = "";
+
+    if (points === 3) {
+        message = "¡Excelente! Dominas el vértice y el eje de simetría. 🌟";
+    } else if (points === 2) {
+        message = "¡Muy bien! Sigue practicando para mejorar. 👏";
+    } else if (points === 1) {
+        message = "Vas por buen camino. Repasa el ejemplo resuelto. 📚";
+    } else {
+        message = "No te desanimes. Vuelve a estudiar y sigue intentando. 💪";
+    }
+
+    document.getElementById("message").textContent =
+        message + " Respuestas correctas: " + points + " de 3.";
+}
+
+function restartQuiz() {
+
+    current = 0;
+    points = 0;
+    answered = false;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+
+    showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
